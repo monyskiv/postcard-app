@@ -4,6 +4,8 @@ import { getPostcards, searchPostcards, type PostcardSummary } from "../api/post
 import { Pagination } from "../components/Pagination";
 import { useDebouncedValue } from "../hooks/useDebouncedValue";
 import { parsePageParam } from "../utils/pagination";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
+import { SITE_TAB_TITLE, SITE_TITLE } from "../siteTitle";
 
 const PAGE_SIZE = 12;
 const SEARCH_DEBOUNCE_MS = 300;
@@ -19,6 +21,8 @@ function withPage(params: URLSearchParams, page: number): URLSearchParams {
 }
 
 export function HomePage() {
+  useDocumentTitle(SITE_TAB_TITLE);
+
   // The URL (?q=...&page=N, page 1-indexed) is the source of truth for what's
   // shown, so refresh and back/forward return to the same results page.
   const [searchParams, setSearchParams] = useSearchParams();
@@ -117,7 +121,12 @@ export function HomePage() {
 
   return (
     <div className="browse-page">
-      <h1>Postcard Collection</h1>
+      <h1 className="site-title">
+        <span lang="uk">{SITE_TITLE.uk}</span>
+        <span className="site-title-en" lang="en">
+          {SITE_TITLE.en}
+        </span>
+      </h1>
 
       <input
         type="search"
