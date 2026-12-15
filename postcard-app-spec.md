@@ -1,7 +1,7 @@
-# Postcard Collection Web App — Spec (v1)
+# Sambir Postcard Collection (Колекція поштівок Самбора) — Spec (v1)
 
 ## Overview
-A web app for browsing and managing a personal postcard collection (500–5,000 items). Public visitors can browse and search postcards; an admin can add, edit, and delete records.
+A web app for browsing and managing a personal collection of postcards of Sambir (500–5,000 items). Public visitors can browse and search postcards; an admin can add, edit, and delete records.
 
 ## Tech Stack
 - **Frontend:** React

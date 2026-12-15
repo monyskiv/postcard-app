@@ -1,4 +1,4 @@
-# Postcard App
+# Колекція поштівок Самбора · Sambir Postcard Collection
 
 Full-stack scaffold: Spring Boot backend (`/backend`) + React/Vite frontend (`/frontend`), backed by Postgres in Docker.
 
