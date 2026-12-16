@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
 import { getPostcard, PostcardNotFoundError, type PostcardDetail } from "../api/postcards";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
+import { pageTabTitle, SITE_TAB_TITLE } from "../siteTitle";
 
 type Status = "loading" | "not-found" | "error" | "ready";
 
@@ -23,6 +25,7 @@ export function PostcardDetailPage() {
   const [postcard, setPostcard] = useState<PostcardDetail | null>(null);
   const [status, setStatus] = useState<Status>("loading");
   const [error, setError] = useState<string | null>(null);
+  useDocumentTitle(status === "ready" && postcard ? pageTabTitle(postcard.title) : SITE_TAB_TITLE);
 
   useEffect(() => {
     if (!id) {
