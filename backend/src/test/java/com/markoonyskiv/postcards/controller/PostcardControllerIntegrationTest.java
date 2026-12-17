@@ -135,6 +135,27 @@ class PostcardControllerIntegrationTest {
     }
 
     @Test
+    void listPostcards_allowedSize_isUsed() throws Exception {
+        mockMvc.perform(get("/api/postcards").param("size", "50"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.page.size").value(50));
+    }
+
+    @Test
+    void listPostcards_sizeAbove200_isCappedAt200() throws Exception {
+        mockMvc.perform(get("/api/postcards").param("size", "1000"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.page.size").value(200));
+    }
+
+    @Test
+    void searchPostcards_sizeAbove200_isCappedAt200() throws Exception {
+        mockMvc.perform(get("/api/postcards/search").param("q", "lviv").param("size", "1000"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.page.size").value(200));
+    }
+
+    @Test
     void updatePostcard_existing_returns200AndUpdates() throws Exception {
         Postcard saved = saveSamplePostcard();
         PostcardRequest request = validRequest();

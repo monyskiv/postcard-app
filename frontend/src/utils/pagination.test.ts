@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { ELLIPSIS, getPageItems, parsePageParam } from "./pagination";
+import {
+  ELLIPSIS,
+  getPageItems,
+  parsePageParam,
+  parsePageSizeParam,
+  withSize,
+} from "./pagination";
 
 describe("getPageItems", () => {
   it("shows a single page", () => {
@@ -65,5 +71,35 @@ describe("parsePageParam", () => {
     expect(parsePageParam("-2")).toBe(1);
     expect(parsePageParam("2.5")).toBe(1);
     expect(parsePageParam("99999999999999999999")).toBe(1);
+  });
+});
+
+describe("parsePageSizeParam", () => {
+  it("defaults to 12 when missing", () => {
+    expect(parsePageSizeParam(null)).toBe(12);
+  });
+
+  it("accepts every offered option", () => {
+    for (const size of [12, 25, 50, 100, 200]) {
+      expect(parsePageSizeParam(String(size))).toBe(size);
+    }
+  });
+
+  it("falls back to 12 for invalid or unsupported values", () => {
+    for (const raw of ["", "abc", "37", "1000", "-12", "50.5", "0"]) {
+      expect(parsePageSizeParam(raw)).toBe(12);
+    }
+  });
+});
+
+describe("withSize", () => {
+  it("sets size, keeps the search and resets to page 1", () => {
+    const next = withSize(new URLSearchParams("q=lviv&page=3"), 50);
+    expect(next.toString()).toBe("q=lviv&size=50");
+  });
+
+  it("leaves the default size out of the URL", () => {
+    const next = withSize(new URLSearchParams("size=50&page=2"), 12);
+    expect(next.toString()).toBe("");
   });
 });

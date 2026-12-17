@@ -45,3 +45,32 @@ export function parsePageParam(raw: string | null): number {
   const page = Number(raw);
   return page >= 1 && Number.isSafeInteger(page) ? page : 1;
 }
+
+/** Items-per-page choices offered on the browse page. */
+export const PAGE_SIZE_OPTIONS = [12, 25, 50, 100, 200] as const;
+export const DEFAULT_PAGE_SIZE = 12;
+
+/**
+ * Parses the ?size= URL param. Only the listed options count; anything else
+ * (missing, "abc", "37", "1000") becomes the default of 12.
+ */
+export function parsePageSizeParam(raw: string | null): number {
+  if (raw === null || !/^\d+$/.test(raw)) return DEFAULT_PAGE_SIZE;
+  const size = Number(raw);
+  return (PAGE_SIZE_OPTIONS as readonly number[]).includes(size) ? size : DEFAULT_PAGE_SIZE;
+}
+
+/** The ?size= value for a page size: null for the default, which stays out of the URL. */
+export function pageSizeParam(size: number): string | null {
+  return size === DEFAULT_PAGE_SIZE ? null : String(size);
+}
+
+/** Sets ?size= (omitted for the default) and drops ?page=, so a new size starts at page 1. */
+export function withSize(params: URLSearchParams, size: number): URLSearchParams {
+  const next = new URLSearchParams(params);
+  const value = pageSizeParam(size);
+  if (value) next.set("size", value);
+  else next.delete("size");
+  next.delete("page");
+  return next;
+}
