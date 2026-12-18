@@ -46,6 +46,14 @@ export function parsePageParam(raw: string | null): number {
   return page >= 1 && Number.isSafeInteger(page) ? page : 1;
 }
 
+/** Sets ?page= (omitted for page 1, the default), keeping the other params. */
+export function withPage(params: URLSearchParams, page: number): URLSearchParams {
+  const next = new URLSearchParams(params);
+  if (page > 1) next.set("page", String(page));
+  else next.delete("page");
+  return next;
+}
+
 /** Items-per-page choices offered on the browse page. */
 export const PAGE_SIZE_OPTIONS = [12, 25, 50, 100, 200] as const;
 export const DEFAULT_PAGE_SIZE = 12;

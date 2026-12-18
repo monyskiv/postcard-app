@@ -8,6 +8,7 @@ import {
   pageSizeParam,
   parsePageParam,
   parsePageSizeParam,
+  withPage,
   withSize,
 } from "../utils/pagination";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
@@ -16,14 +17,6 @@ import { SITE_TAB_TITLE, SITE_TITLE } from "../siteTitle";
 const SEARCH_DEBOUNCE_MS = 300;
 
 type Status = "loading" | "error" | "ready";
-
-// Page 1 is the default, so it's left out of the URL.
-function withPage(params: URLSearchParams, page: number): URLSearchParams {
-  const next = new URLSearchParams(params);
-  if (page > 1) next.set("page", String(page));
-  else next.delete("page");
-  return next;
-}
 
 export function HomePage() {
   useDocumentTitle(SITE_TAB_TITLE);

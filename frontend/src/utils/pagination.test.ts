@@ -4,6 +4,7 @@ import {
   getPageItems,
   parsePageParam,
   parsePageSizeParam,
+  withPage,
   withSize,
 } from "./pagination";
 
@@ -72,6 +73,14 @@ describe("parsePageParam", () => {
     expect(parsePageParam("2.5")).toBe(1);
     expect(parsePageParam("99999999999999999999")).toBe(1);
   });
+
+  it("rejects non-plain-digit forms that Number() would read as a page", () => {
+    // Number() turns each of these into a valid page (3, 3, 10, 16),
+    // so only the digits-only check stops them.
+    for (const raw of ["3.0", " 3", "1e1", "0x10"]) {
+      expect(parsePageParam(raw)).toBe(1);
+    }
+  });
 });
 
 describe("parsePageSizeParam", () => {
@@ -89,6 +98,26 @@ describe("parsePageSizeParam", () => {
     for (const raw of ["", "abc", "37", "1000", "-12", "50.5", "0"]) {
       expect(parsePageSizeParam(raw)).toBe(12);
     }
+  });
+
+  it("rejects non-plain-digit forms that Number() would read as an option", () => {
+    // Number() turns each of these into an offered size (50, 50, 100, 25),
+    // so only the digits-only check stops them.
+    for (const raw of ["50.0", " 50", "1e2", "0x19"]) {
+      expect(parsePageSizeParam(raw)).toBe(12);
+    }
+  });
+});
+
+describe("withPage", () => {
+  it("sets page and keeps the other params", () => {
+    const next = withPage(new URLSearchParams("q=lviv&size=50"), 3);
+    expect(next.toString()).toBe("q=lviv&size=50&page=3");
+  });
+
+  it("leaves page 1 out of the URL", () => {
+    const next = withPage(new URLSearchParams("q=lviv&page=4"), 1);
+    expect(next.toString()).toBe("q=lviv");
   });
 });
 
