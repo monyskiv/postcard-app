@@ -317,6 +317,45 @@ code {
   color: var(--text);
 }
 
+/* Pagination plus the per-page dropdown. The dropdown sits outside
+   Pagination, which hides itself when there's only one page. */
+.browse-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px 24px;
+  margin-top: 32px;
+}
+
+.browse-controls .page-nav {
+  margin-top: 0;
+}
+
+.page-size {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  font-size: 15px;
+}
+
+.page-size select {
+  padding: 8px 12px;
+  font: inherit;
+  color: var(--text-h);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.page-size select:focus-visible {
+  outline: none;
+  border-color: var(--accent-border);
+  box-shadow: 0 0 0 3px var(--accent-bg);
+}
+
 /* Narrow screens: just Prev, the current page, and Next. */
 @media (max-width: 480px) {
   .page-nav-pages li:not(.is-current) {
